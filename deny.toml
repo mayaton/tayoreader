@@ -5,7 +5,9 @@ no-default-features = false
 [advisories]
 # tauri が間接的に使う unmaintained な crate（unic-* など）は差し替えられないため、直接依存だけを見る
 unmaintained = "workspace"
-ignore = []
+ignore = [
+    { id = "RUSTSEC-2026-0543", reason = "chrono は unmaintained の告知だけで既知の脆弱性はない。tayoreader-cli が jiff か time へ移行したら外す" },
+]
 
 [licenses]
 allow = [
